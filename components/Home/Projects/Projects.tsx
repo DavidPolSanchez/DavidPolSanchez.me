@@ -1,10 +1,12 @@
+"use client";
 import React from "react";
 import Image from "next/image";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 
 type Project = {
+  id: keyof Dictionary["projects"]["items"];
   title: string;
-  tags: string;
-  description?: string;
   image?: string;
   // Fill colour around images whose ratio differs from the card frame.
   background?: string;
@@ -13,17 +15,15 @@ type Project = {
 
 const projects: Project[] = [
   {
+    id: "badiu",
     title: "Badiu Launcher",
-    tags: "Android, Product, Web",
-    description: "Android launcher with an A–Z bar with magnifier, a macOS-style favourites dock and a widgets area.",
     image: "/images/badiu-launcher.png",
     background: "#1D45C4",
     url: "https://badiulauncher.org/",
   },
   {
+    id: "sixprotec",
     title: "Six Protec",
-    tags: "Web, Client project, Cloudflare Workers",
-    description: "Trilingual (CA/ES/EN) website for a data protection (GDPR) and online marketing business in Badalona.",
     image: "/images/sixprotec.png",
     background: "#263B81",
     url: "https://sixprotec.davidpolsanchezm98.workers.dev/",
@@ -31,6 +31,8 @@ const projects: Project[] = [
 ];
 
 const Card = ({ p }: { p: Project }) => {
+  const { dict } = useI18n();
+  const text = dict.projects.items[p.id];
   const body = (
     <>
       {p.image ? (
@@ -52,8 +54,8 @@ const Card = ({ p }: { p: Project }) => {
         </div>
       )}
       <h2 className="mt-4 text-xl sm:text-2xl font-semibold text-white">{p.title}</h2>
-      <p className="pt-2 font-medium text-white/80">{p.tags}</p>
-      {p.description && <p className="pt-2 text-gray-400">{p.description}</p>}
+      <p className="pt-2 font-medium text-white/80">{text.tags}</p>
+      <p className="pt-2 text-gray-400">{text.description}</p>
     </>
   );
   return p.url ? (
@@ -66,10 +68,11 @@ const Card = ({ p }: { p: Project }) => {
 };
 
 const Projects = () => {
+  const { dict } = useI18n();
   return (
     <div className="pt-16 pb-16">
       <h1 className="text-center text-2xl md:text-4xl xl:text-5xl font-bold text-white">
-        A small selection of recent <span className="text-green-300"> Projects </span>
+        {dict.projects.title} <span className="text-green-300"> {dict.projects.accent} </span>
       </h1>
       <div className="w-[70%] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 mt-16">
         {projects.map((p) => (

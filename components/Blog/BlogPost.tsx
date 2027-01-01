@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import { HiArrowLeft, HiOutlineClock, HiOutlineEye } from "react-icons/hi2";
 import ParticlesHero from "../Home/Hero/ParticleBackGround";
+import { useI18n } from "@/i18n/I18nProvider";
 
 type BlogPostProps = {
   title: string;
@@ -12,6 +13,7 @@ type BlogPostProps = {
 };
 
 const BlogPost = ({ title, date, views, content }: BlogPostProps) => {
+  const { dict, href, lang } = useI18n();
   return (
     <article className="bg-[#050505] min-h-screen text-white selection:bg-green-500/30">
       {/* Hero Section */}
@@ -19,11 +21,11 @@ const BlogPost = ({ title, date, views, content }: BlogPostProps) => {
         <ParticlesHero />
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto pt-20">
           <Link
-            href="/blog"
+            href={href("/blog")}
             className="inline-flex items-center gap-2 text-gray-400 hover:text-green-300 transition-colors mb-8 group"
           >
             <HiArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span>Back to Blog</span>
+            <span>{dict.blog.back}</span>
           </Link>
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-linear-to-r from-white via-white to-gray-500">
             {title}
@@ -35,7 +37,7 @@ const BlogPost = ({ title, date, views, content }: BlogPostProps) => {
             </div>
             <div className="flex items-center gap-2">
               <HiOutlineEye className="w-4 h-4 text-green-400" />
-              <span>{views} views</span>
+              <span>{views} {dict.blog.views}</span>
             </div>
           </div>
         </div>
@@ -46,6 +48,11 @@ const BlogPost = ({ title, date, views, content }: BlogPostProps) => {
         <div className="h-px bg-linear-to-r from-transparent via-gray-800 to-transparent max-w-4xl mx-auto mb-16" />
 
         <div className="max-w-3xl mx-auto px-6 pb-32">
+          {lang !== "en" && (
+            <p className="mb-10 px-4 py-3 rounded-lg bg-green-950/40 border border-green-900/60 text-sm text-green-200">
+              {dict.blog.originalLanguage}
+            </p>
+          )}
           <div className="prose prose-invert prose-green max-w-none 
             prose-headings:font-bold prose-headings:tracking-tight
             prose-p:text-gray-300 prose-p:leading-relaxed prose-p:text-lg

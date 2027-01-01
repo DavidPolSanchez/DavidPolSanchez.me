@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { FaGithub } from "react-icons/fa";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const USER = "DavidPolSanchez";
 
@@ -15,6 +16,8 @@ const LEVEL_CLASS = [
 ];
 
 const GitHubActivity = () => {
+  const { dict, lang } = useI18n();
+  const t = dict.about;
   const [days, setDays] = useState<Day[] | null>(null);
   const [total, setTotal] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -40,7 +43,7 @@ const GitHubActivity = () => {
   return (
     <section className="py-16 px-4 max-w-4xl mx-auto text-white">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-        <h2 className="text-3xl font-bold">GitHub Activity</h2>
+        <h2 className="text-3xl font-bold">{t.githubTitle}</h2>
         <a
           href={`https://github.com/${USER}`}
           target="_blank"
@@ -52,7 +55,7 @@ const GitHubActivity = () => {
       </div>
       <div className="p-6 rounded-2xl bg-green-950/20 border border-white/5">
         {failed ? (
-          <p className="text-gray-400">Activity is not available right now.</p>
+          <p className="text-gray-400">{t.githubUnavailable}</p>
         ) : !days ? (
           <div className="h-[120px] animate-pulse rounded-lg bg-white/5" />
         ) : (
@@ -65,7 +68,9 @@ const GitHubActivity = () => {
                       d ? (
                         <div
                           key={d.date}
-                          title={`${d.count} contributions on ${d.date}`}
+                          title={t.githubDay
+                            .replace("{count}", String(d.count))
+                            .replace("{date}", new Date(d.date).toLocaleDateString(lang, { dateStyle: "medium" }))}
                           className={`w-[11px] h-[11px] rounded-[2px] ${LEVEL_CLASS[d.level]}`}
                         />
                       ) : (
@@ -78,14 +83,14 @@ const GitHubActivity = () => {
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-400">
               <span>
-                <span className="text-white font-semibold">{total}</span> contributions in the last year
+                <span className="text-white font-semibold">{total}</span> {t.githubContributions}
               </span>
               <span className="flex items-center gap-1.5">
-                Less
+                {t.less}
                 {LEVEL_CLASS.map((c) => (
                   <span key={c} className={`w-[11px] h-[11px] rounded-[2px] ${c}`} />
                 ))}
-                More
+                {t.more}
               </span>
             </div>
           </>

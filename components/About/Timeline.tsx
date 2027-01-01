@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { experiences } from "@/constants/experience";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const Tag = ({ label }: { label: string }) => (
   <span className="px-2.5 py-1 text-xs rounded-full bg-green-900/30 text-green-200 border border-green-800/40">
@@ -9,12 +9,12 @@ const Tag = ({ label }: { label: string }) => (
 );
 
 const Timeline = () => {
+  const { dict } = useI18n();
+  const experiences = dict.experiences;
   return (
     <section id="experience" className="py-16 px-4 max-w-4xl mx-auto text-white scroll-mt-24">
-      <h2 className="text-3xl font-bold mb-3">Work Experience</h2>
-      <p className="text-gray-400 mb-12">
-        8+ years going from QA and test automation to platforms, CI/CD and now AI agents.
-      </p>
+      <h2 className="text-3xl font-bold mb-3">{dict.about.experienceTitle}</h2>
+      <p className="text-gray-400 mb-12">{dict.about.experienceIntro}</p>
       <div>
         {experiences.map((exp, index) => (
           <div key={exp.org} className="flex gap-4 md:gap-8 group">
@@ -46,7 +46,7 @@ const Timeline = () => {
               {exp.featured && (
                 <div className="mt-6 ml-1 border-l-2 border-green-700 pl-5 py-1 bg-green-950/20 rounded-r-lg">
                   <span className="text-xs font-semibold text-green-400 uppercase tracking-wider">
-                    Flagship project
+                    {dict.resume.flagship}
                   </span>
                   <h4 className="text-lg font-bold mt-1">{exp.featured.name}</h4>
                   <p className="text-gray-300">{exp.featured.role}</p>
