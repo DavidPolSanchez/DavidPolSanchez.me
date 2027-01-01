@@ -9,12 +9,18 @@ const Biography = () => {
         <div className="flex-1 space-y-6">
           <h2 className="text-3xl font-bold">Hey there! 👋</h2>
           <p className="text-gray-300 leading-relaxed text-lg">
-            I&apos;m David, a Software Developer based in Spain, that loves to code and build products with a delightful user experience.
-            I love working in between product, engineering and developer experience.
+            I&apos;m David, a Senior Consultant and Tech Lead based in Barcelona with 8+ years building the
+            machinery that lets software get built, tested and shipped reliably.
           </p>
           <p className="text-gray-400 leading-relaxed text-lg">
-            Currently focusing on building modern web applications using React, Next.js, and TypeScript.
-            Some things that make me excited are JavaScript, Open Source, and building meaningful user-centric products.
+            I started in QA and test automation, led a testing-as-a-service platform, shipped AMAIA, an AI
+            product for software testing, and took the CI/CD and Kubernetes side of it into production.
+          </p>
+          <p className="text-gray-400 leading-relaxed text-lg">
+            Today I&apos;m building a <span className="text-green-400 font-semibold">software factory</span> and the{" "}
+            <span className="text-green-400 font-semibold">agent harness</span> behind it: rules, skills, tools and
+            quality gates that keep AI-written code reviewed, tested and inside the architecture. I use Claude Code
+            every day, and I care as much about validating what agents produce as about what they can do.
           </p>
         </div>
         <div className="relative group">

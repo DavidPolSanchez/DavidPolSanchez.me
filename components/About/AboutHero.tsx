@@ -11,7 +11,7 @@ const AboutHero = () => {
           About me
         </h1>
         <p className="mt-4 text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto">
-          Frontend Engineer, product lover, and creative developer.
+          Hands-on Tech Lead building software factories and agent harnesses, from QA and CI/CD to AI agents.
         </p>
       </div>
     </div>
