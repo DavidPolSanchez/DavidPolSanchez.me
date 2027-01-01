@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import { useI18n } from "@/i18n/I18nProvider";
 
 type Props = {
   src: string;
@@ -10,11 +11,12 @@ type Props = {
 };
 
 const PhotoItem = ({ src, alt, eager = false, onOpen }: Props) => {
+  const { dict } = useI18n();
   return (
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`Open photo: ${alt}`}
+      aria-label={`${dict.photos.open}: ${alt}`}
       className="relative block w-full aspect-3/4 overflow-hidden rounded-xl bg-gray-900 group cursor-zoom-in
         focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-500"
     >

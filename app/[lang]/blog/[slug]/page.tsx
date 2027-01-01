@@ -2,13 +2,9 @@ import React from "react";
 import BlogPost from "@/components/Blog/BlogPost";
 import { notFound } from "next/navigation";
 
-import { blogPostsContent } from "../data/blogData";
+import { blogPostsContent } from "@/content/blog/blogData";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
-
-export default async function Page({ params }: Props) {
+export default async function Page({ params }: PageProps<"/[lang]/blog/[slug]">) {
   const { slug } = await params;
   const post = blogPostsContent[slug];
 

@@ -2,6 +2,8 @@ import { NavLinks } from "@/constants/constants";
 import React from "react";
 import { CgClose } from "react-icons/cg";
 import Link from "next/link";
+import { useI18n } from "@/i18n/I18nProvider";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 type Props = {
   showNav: boolean;
@@ -9,6 +11,7 @@ type Props = {
 };
 export const MobileNav = ({ closeNav, showNav }: Props) => {
 
+  const { dict, href } = useI18n();
   const navOpen = showNav ? "translate-x-0" : "translate-x-[100%]";
 
   return (
@@ -27,17 +30,19 @@ export const MobileNav = ({ closeNav, showNav }: Props) => {
           return (
             <Link
               key={link.id}
-              href={link.url}
+              href={href(link.url)}
               className="text-white hover:text-green-300 w-fit text-xl ml-12 border-b-[1.5px] pb-1 sm:text-[30px]"
               onClick={closeNav}
             >
-              <p>{link.label} </p>
+              <p>{dict.nav[link.key]}</p>
             </Link>
           );
         })}
+        <LanguageSwitcher className="ml-11 pt-4" onSelect={closeNav} />
         {/*/ Cross Icon  */}
         <CgClose
           onClick={closeNav}
+          aria-label={dict.nav.closeMenu}
           className="absolute top-[0.7rem] right-[1.4rem] sm:w-8 sm:h-8 w-6 h-6"
         />
       </div>

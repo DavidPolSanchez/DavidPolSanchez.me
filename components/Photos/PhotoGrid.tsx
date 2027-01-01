@@ -2,17 +2,25 @@
 import React from "react";
 import PhotoItem from "./PhotoItem";
 import Lightbox, { type Photo } from "./Lightbox";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 
-const photos: Photo[] = [
-  { src: "/images/photos/architecture.png", alt: "White apartment building with balconies behind a palm tree" },
-  { src: "/images/photos/art.png", alt: "Stack of rainbow-painted stones in a park with palm trees" },
-  { src: "/images/photos/nature_path.png", alt: "Stone path through a tropical palm forest" },
-  { src: "/images/photos/chinatown.png", alt: "Busy Chinatown street lit by red lanterns and neon signs" },
-  { src: "/images/photos/ferris_wheel.png", alt: "Colourful Ferris wheel at a crowded fairground" },
-  { src: "/images/photos/red_cabin.png", alt: "Red wooden cabin in a snowy pine forest" },
+// Alt texts live in the dictionaries (photos.alts.<name>).
+const photoNames: (keyof Dictionary["photos"]["alts"])[] = [
+  "architecture",
+  "art",
+  "nature_path",
+  "chinatown",
+  "ferris_wheel",
+  "red_cabin",
 ];
 
 const PhotoGrid = () => {
+  const { dict } = useI18n();
+  const photos: Photo[] = photoNames.map((name) => ({
+    src: `/images/photos/${name}.png`,
+    alt: dict.photos.alts[name],
+  }));
   const [openIndex, setOpenIndex] = React.useState<number | null>(null);
 
   return (

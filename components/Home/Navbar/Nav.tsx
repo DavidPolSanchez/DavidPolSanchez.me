@@ -3,14 +3,16 @@ import React from "react";
 import Image from "next/image";
 import { NavLinks } from "@/constants/constants";
 import Link from "next/link";
-import { BiDownload } from "react-icons/bi";
 import { HiBars3BottomRight } from "react-icons/hi2";
+import { useI18n } from "@/i18n/I18nProvider";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 type Props = {
   openNav: () => void;
 };
 
 export const Nav = ({ openNav }: Props) => {
+  const { dict, href } = useI18n();
   const [navBg, setNavBg] = React.useState(false);
 
   React.useEffect(() => {
@@ -53,33 +55,21 @@ export const Nav = ({ openNav }: Props) => {
                 return (
                 <Link
                     key={link.id}
-                    href={link.url}
+                    href={href(link.url)}
                     className="text-base hover:text-green-300 text-white font-medium transition-all duration-200"
                 >
-                    <p>{link.label} </p>
+                    <p>{dict.nav[link.key]}</p>
                 </Link>
                 );
             })}
             </div>
             {/*Buttons*/}
             <div className="flex items-center justify-self-end space-x-4">
-            {/* CV Button */}
-            <button
-            onClick={() =>
-              window.open(
-                "https://drive.google.com/file/d/18sBvLuoVt7ppErmyXIVLboSNbIWRzLyy/view?usp=drive_link",
-                "_blank"
-              )
-            }
-                className="px-8 py-3.5 text-sm cursor-pointer rounded-lg bg-green-900 hover:bg-green-700
-                    transition-all duration-300 text-white flex items-center space-x-2"
-            >
-                <BiDownload className="w-5 h-5" />
-                <span>Download CV</span>
-            </button>
+            <LanguageSwitcher className="hidden sm:flex" />
             {/* Burguer Menu */}
             <HiBars3BottomRight
                 onClick={openNav}
+                aria-label={dict.nav.openMenu}
                 className="w-8 h-8 cursor-pointer text-white lg:hidden"
             />
             </div>

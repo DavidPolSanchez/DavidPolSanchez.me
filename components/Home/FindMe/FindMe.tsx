@@ -5,6 +5,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { SiYoutube } from "react-icons/si";
 import { SiMastodon } from "react-icons/si";
 import Tilt from "react-parallax-tilt";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const apps = [
   {
@@ -32,10 +33,11 @@ const apps = [
   },
 ];
 const FindMe = () => {
+  const { dict } = useI18n();
   return (
     <div className="text-white pt-16 pb-16">
       <h1 className="text-center text-2xl md:text-4xl xl:text-5xl font-bold text-white">
-        Find Me On <span className="text-green-300"> Social Media </span>
+        {dict.findMe.title} <span className="text-green-300"> {dict.findMe.accent} </span>
       </h1>
 
       <div className="flex flex-wrap justify-center gap-6 mt-16">

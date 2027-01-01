@@ -3,6 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { HiChevronLeft, HiChevronRight, HiXMark } from "react-icons/hi2";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export type Photo = {
   src: string;
@@ -19,6 +20,7 @@ type Props = {
 const SWIPE_THRESHOLD_PX = 50;
 
 const Lightbox = ({ photos, index, onClose, onNavigate }: Props) => {
+  const { dict } = useI18n();
   const dialogRef = React.useRef<HTMLDivElement>(null);
   const closeButtonRef = React.useRef<HTMLButtonElement>(null);
   const touchStartX = React.useRef<number | null>(null);
@@ -89,7 +91,7 @@ const Lightbox = ({ photos, index, onClose, onNavigate }: Props) => {
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`${photo.alt} (${index + 1} of ${photos.length})`}
+      aria-label={`${photo.alt} (${index + 1} ${dict.photos.of} ${photos.length})`}
       className="fixed inset-0 z-20000 flex items-center justify-center bg-black/90 backdrop-blur-sm"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -117,15 +119,15 @@ const Lightbox = ({ photos, index, onClose, onNavigate }: Props) => {
         ref={closeButtonRef}
         type="button"
         onClick={onClose}
-        aria-label="Close"
+        aria-label={dict.photos.close}
         className="absolute top-4 right-4 p-2 rounded-full bg-black/50 text-white hover:bg-green-700 transition-colors cursor-pointer"
       >
         <HiXMark className="w-7 h-7" />
       </button>
-      <button type="button" onClick={showPrev} aria-label="Previous photo" className={`${navButton} left-2 sm:left-6`}>
+      <button type="button" onClick={showPrev} aria-label={dict.photos.previous} className={`${navButton} left-2 sm:left-6`}>
         <HiChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
       </button>
-      <button type="button" onClick={showNext} aria-label="Next photo" className={`${navButton} right-2 sm:right-6`}>
+      <button type="button" onClick={showNext} aria-label={dict.photos.next} className={`${navButton} right-2 sm:right-6`}>
         <HiChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />
       </button>
     </div>,
